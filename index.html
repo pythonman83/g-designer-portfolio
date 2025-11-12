@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio de Jean-claude Lugo - Concepteur Designer UI/UX spécialisé en jeu vidéo. Découvrez mes projets, compétences et réalisations en game design et interface utilisateur.">
+    <meta name="keywords" content="game design, UI/UX, concepteur, designer, jeu vidéo, portfolio, interface utilisateur">
+    <meta name="author" content="Jean-claude Lugo, formateur développeur Web et designer chez MODE 83">
+    <meta name="theme-color" content="#00ffff">
+    
+    <title>Jean-claude LUGO - Portfolio game designer UI/UX</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+
+    <link rel="shortcut icon" href="favicon2.png" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&family=Russo+One&family=Iceland&display=swap" rel="stylesheet">
+    
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-container" id="loadingScreen" aria-label="Chargement de la page">
+        <div class="loading-logo"></div>
+        <div class="loading-text" data-translate="loading">CHARGEMENT DU PORTFOLIO<span id="loadingDots">...</span></div>
+        <div class="loading-progress"></div>
+    </div>
+
+    <!-- Scan Line -->
+    <div class="scan-line" aria-hidden="true"></div>
+
+    <!-- Aurora Background -->
+    <div class="aurora-bg" aria-hidden="true"></div>
+
+    <!-- Floating Orbs -->
+    <!-- <div class="orb orb1" aria-hidden="true"></div>
+    <div class="orb orb2" aria-hidden="true"></div>
+    <div class="orb orb3" aria-hidden="true"></div> -->
+
+    <!-- Dans votre HTML, ajouter data-parallax-speed aux éléments -->
+    <div class="orb orb1" data-parallax-speed="2"></div>
+    <div class="orb orb2" data-parallax-speed="3"></div>
+    <div class="orb orb3" data-parallax-speed="1.5"></div>
+
+    <!-- Matrix Background -->
+    <div class="matrix-bg" id="matrixBg" aria-hidden="true"></div>
+
+    <!-- Holographic Grid -->
+    <div class="holo-grid" aria-hidden="true"></div>
+
+    <!-- Energy Particles Container -->
+    <div id="particleContainer" aria-hidden="true"></div>
+
+    <!-- Audio Element -->
+    <audio id="backgroundMusic" loop preload="metadata">
+        <source src="bensound-epic.mp3" type="audio/mpeg">
+        Votre navigateur ne supporte pas l'élément audio.
+    </audio>
+
+    
+
+    <!-- Navbar -->
+    <nav class="navbar" role="navigation" aria-label="Navigation principale">
+        <div class="navbar-container">
+            <!-- Bouton toggle pour petits écrans -->
+                <button class="navbar-toggle" id="navbarToggle" aria-label="Ouvrir le menu">
+                  <span class="bar"></span>
+                  <span class="bar"></span>
+                  <span class="bar"></span>
+                </button>
+                
+            <a class="navbar-brand" href="#hero" aria-label="Retour à l'accueil">
+                <div class="profile-wrapper">
+                    <img src="photo-profil-4.png" 
+                         alt="Photo de profil de JC LUGO" 
+                         class="profile-photo"
+                         loading="eager">
+                    <div class="photo-glow" aria-hidden="true"></div>
+                </div>
+                <span>JEAN-CLAUDE LUGO</span>
+            </a>
+        <div class="navbar-menu" id="navbarMenu"> 
+            <ul class="navbar-nav">
+                <li><a class="nav-link active" href="#hero" data-translate="nav-home">Accueil</a></li>
+                <li><a class="nav-link" href="#about" data-translate="nav-about">À propos</a></li>
+                <li><a class="nav-link" href="#projects" data-translate="nav-projects">Projets</a></li>
+                <li><a class="nav-link" href="#skills" data-translate="nav-skills">Compétences</a></li>
+                <li><a class="nav-link" href="#stats" data-translate="nav-stats">Statistiques</a></li>
+                <li><a class="nav-link" href="#contact" data-translate="nav-contact">Contact</a></li>
+            </ul>
+        </div>
+            <div class="controls-group">
+                <button id="pdfBtn" aria-label="Télécharger en PDF" title="Télécharger en PDF">
+                    PDF
+                </button>
+                <button id="langToggle" class="control-btn" aria-label="Changer la langue" title="Changer la langue">
+                    <span id="langIcon">EN</span>
+                </button>
+                <button id="themeToggle" class="control-btn" aria-label="Changer le thème" title="Changer le thème">
+                    <svg id="sunIcon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 18a6 6 0 1 1 0-12 6 6 0 0 1 0 12zm0-2a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM11 1h2v3h-2V1zm0 19h2v3h-2v-3zM3.515 4.929l1.414-1.414L7.05 5.636 5.636 7.05 3.515 4.93zM16.95 18.364l1.414-1.414 2.121 2.121-1.414 1.414-2.121-2.121zm2.121-14.85l1.414 1.415-2.121 2.121-1.414-1.414 2.121-2.121zM5.636 16.95l1.414 1.414-2.121 2.121-1.414-1.414 2.121-2.121zM23 11v2h-3v-2h3zM4 11v2H1v-2h3z"/>
+                    </svg>
+                    <svg id="moonIcon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="display:none;" aria-hidden="true">
+                        <path d="M10 7a7 7 0 0 0 12 4.9v.1c0 5.523-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2h.1A6.979 6.979 0 0 0 10 7zm-6 5a8 8 0 0 0 15.062 3.762A9 9 0 0 1 8.238 4.938 7.999 7.999 0 0 0 4 12z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Music Controls -->
+    <div class="music-controls">
+        <button id="musicToggle" class="music-btn" aria-label="Lecture/Pause musique" title="Lecture musique">
+            ▶️
+        </button>
+        <div class="volume-control">
+            <label class="volume-label" for="volumeSlider">VOL</label>
+            <input type="range" 
+                   id="volumeSlider" 
+                   class="volume-slider" 
+                   min="0" 
+                   max="100" 
+                   value="50"
+                   aria-label="Contrôle du volume">
+            <span id="volumeValue" class="volume-value" aria-live="polite">50%</span>
+        </div>
+    </div>
+
+    <!-- Animations Control -->
+    <div class="animations-control">
+        <button id="animationsToggle" class="animation-btn" aria-label="Pause animations" title="Pause animations">
+            ⏸️
+        </button>
+    </div>
+
+    <!-- Scroll to Top Button -->
+    <button id="scrollTop" aria-label="Retour en haut" title="Retour en haut">
+        ↑
+    </button>
+
+    <!-- Content to be converted to PDF -->
+    <div id="pdfContent">
+        <!-- Hero Section -->
+        <section id="hero">
+            <div class="container">
+                
+                <div class="hero-content fade-in">
+                    <div class="holo-avatar">
+                        <img src="photo-profil-4.png" alt="Photo de profil de Claude Priot" loading="eager">
+                    </div>
+                    <h1 class="hero-title" data-translate="hero-title">GAME DESIGNER</h1>
+                    <p class="hero-subtitle" data-translate="hero-subtitle">UI/UX • CONCEPTEUR • CRÉATIF</p>
+                    <p class="hero-description" data-translate="hero-description">
+                        Création d'expériences de jeu immersives et d'interfaces utilisateur innovantes. <br> 
+                        Spécialisé dans la conception d'univers gaming futuristes et interactifs.
+                    </p>
+                    <div class="btn-group">
+                        <a href="#projects" class="cyber-btn" data-translate="btn-projects">VOIR MES PROJETS</a>
+                        <a href="#contact" class="cyber-btn cyber-btn-secondary" data-translate="btn-contact">CONTACTEZ-MOI</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about">
+            <div class="container">
+                <h2 class="section-title fade-in" data-translate="section-about">À PROPOS</h2>
+                <div class="row">
+                    <div class="holo-card fade-in">
+                        <h3 data-translate="about-title">CONCEPTEUR DESIGNER UI/UX SPÉCIALISÉ JEU VIDÉO</h3>
+                        <p data-translate="about-p1">
+                          
+                           👋 Bonjour ! Je suis Jean-Claude Lugo, Designer UI/UX et Développeur Front-End 
+                           passionné par la création d'expériences web futuristes et interactives. <br>
+
+                           Je conçois des sites portfolios haut de gamme qui allient créativité artistique, 
+                           technologie de pointe et design immersif — <br> avec des effets cyber-néon, du glassmorphism, 
+                           des animations de type Matrix, et des interfaces bilingues (FR/EN).<br>
+
+                           🔹 Ce que je réalise : <br>
+                                – Portfolios pour designers, développeurs et artistes<br>
+                                – Pages interactives avec effets visuels et sonores<br>
+                                – Interfaces inspirées du jeu vidéo et design futuriste<br>
+                                – Sites web totalement responsives avec mode clair/sombre et export PDF
+                        </p>
+                        <p data-translate="about-p2">
+                            🧠 Mon approche : chaque création doit prendre vie à l’écran. <br>
+                                Je conçois des expériences web où l’esthétique rencontre la fonctionnalité, <br> 
+                                afin de raconter une histoire unique et de refléter l’identité du client. <br>
+
+                            💻 Compétences techniques : <br>
+                                HTML5 • CSS3 • JavaScript • Bootstrap • Figma • Photoshop • Principes UI/UX <br>
+
+                            🌍 Basé en France, je collabore avec des clients du monde entier. <br>
+                               Que vous soyez créatif, entrepreneur ou étudiant, <br>
+                               je vous aide à transformer votre vision en une expérience web dynamique et inoubliable. <br>
+
+                              🚀 Ensemble, donnons vie à votre univers numérique !
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects">
+            <div class="container">
+                <h2 class="section-title fade-in" data-translate="section-projects">PROJETS</h2>
+                
+                <!-- Featured Game -->
+                <div class="featured-game fade-in">
+                    <div class="featured-game-content">
+                        <h3 data-translate="featured-title">🎮 JEU VEDETTE : GUERRIERS PLASMA</h3>
+                        <p data-translate="featured-description">Cliquez sur l'image pour télécharger mon dernier projet de jeu interactif</p>
+                        <a href="https://mega.nz/file/HId1FIAB#PzudUfRzT4_VWin8Y0-Oy-TQbLnFHv1qLUmmVPapxIA" 
+                           class="game-img-link" 
+                           target="_blank" 
+                           rel="noopener noreferrer"
+                           aria-label="Télécharger Guerriers Plasma">
+                            <img src="guerrier-plasma.png" 
+                                 alt="Aperçu du jeu Guerriers Plasma" 
+                                 class="game-img"
+                                 loading="lazy">
+                            <div class="play-icon" aria-hidden="true">▶</div>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="row row-3">
+                    <div class="project-card fade-in">
+                        <div class="project-image" aria-hidden="true">🎮</div>
+                        <div class="project-content">
+                            <h3 class="project-title" data-translate="project1-title">CYBER QUEST</h3>
+                            <p class="project-description" data-translate="project1-desc">
+                                Jeu d'action RPG futuriste avec un système de combat innovant et des graphismes cyberpunk.
+                            </p>
+                            <div class="project-tech">
+                                <span class="tech-badge">Unity</span>
+                                <span class="tech-badge">C#</span>
+                                <span class="tech-badge">UI/UX</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card fade-in">
+                        <div class="project-image" aria-hidden="true">🕹️</div>
+                        <div class="project-content">
+                            <h3 class="project-title" data-translate="project2-title">NEON RACER</h3>
+                            <p class="project-description" data-translate="project2-desc">
+                                Jeu de course arcade avec des effets visuels néon et une interface utilisateur dynamique.
+                            </p>
+                            <div class="project-tech">
+                                <span class="tech-badge">Unreal</span>
+                                <span class="tech-badge">Blueprint</span>
+                                <span class="tech-badge">HUD Design</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card fade-in">
+                        <div class="project-image" aria-hidden="true">🎯</div>
+                        <div class="project-content">
+                            <h3 class="project-title" data-translate="project3-title">S STRATEGY</h3>
+                            <p class="project-description" data-translate="project3-desc">
+                                Jeu de stratégie spatial avec gestion de ressources et interface complexe optimisée.
+                            </p>
+                            <div class="project-tech">
+                                <span class="tech-badge">Godot</span>
+                                <span class="tech-badge">GDScript</span>
+                                <span class="tech-badge">Strategy UI</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card fade-in">
+                        <div class="project-image" aria-hidden="true">👾</div>
+                        <div class="project-content">
+                            <h3 class="project-title" data-translate="project4-title">PIXEL LEGENDS</h3>
+                            <p class="project-description" data-translate="project4-desc">
+                                RPG rétro-futuriste mêlant pixel art et effets modernes avec combat au tour par tour.
+                            </p>
+                            <div class="project-tech">
+                                <span class="tech-badge">Unity</span>
+                                <span class="tech-badge">Pixel Art</span>
+                                <span class="tech-badge">Animation</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card fade-in">
+                        <div class="project-image" aria-hidden="true">🚀</div>
+                        <div class="project-content">
+                            <h3 class="project-title" data-translate="project5-title">GALAXY DEF</h3>
+                            <p class="project-description" data-translate="project5-desc">
+                                Tower defense spatial avec mécaniques innovantes et interface utilisateur intuitive.
+                            </p>
+                            <div class="project-tech">
+                                <span class="tech-badge">Figma</span>
+                                <span class="tech-badge">Unity</span>
+                                <span class="tech-badge">Game Balancing</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card fade-in">
+                        <div class="project-image" aria-hidden="true">⚔️</div>
+                        <div class="project-content">
+                            <h3 class="project-title" data-translate="project6-title">WARRIOR ARENA</h3>
+                            <p class="project-description" data-translate="project6-desc">
+                                Jeu de combat multijoueur compétitif avec classement et personnalisation de personnages.
+                            </p>
+                            <div class="project-tech">
+                                <span class="tech-badge">Multiplayer</span>
+                                <span class="tech-badge">Python</span>
+                                <span class="tech-badge">UI/UX</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills">
+            <div class="container">
+                <h2 class="section-title fade-in" data-translate="section-skills">COMPÉTENCES</h2>
+                <div class="row row-2">
+                    <div class="fade-in">
+                        <div class="skill-card">
+                            <div class="skill-name" data-translate="skill1">UI/UX DESIGN</div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-progress="95"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="fade-in">
+                        <div class="skill-card">
+                            <div class="skill-name" data-translate="skill2">GAME DESIGN</div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-progress="90"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="fade-in">
+                        <div class="skill-card">
+                            <div class="skill-name" data-translate="skill3">FIGMA / ADOBE XD</div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-progress="95"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="fade-in">
+                        <div class="skill-card">
+                            <div class="skill-name" data-translate="skill4">UNITY / UNREAL</div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-progress="85"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="fade-in">
+                        <div class="skill-card">
+                            <div class="skill-name" data-translate="skill5">PROTOTYPAGE</div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-progress="90"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="fade-in">
+                        <div class="skill-card">
+                            <div class="skill-name" data-translate="skill6">WIREFRAMING</div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-progress="92"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="fade-in">
+                        <div class="skill-card">
+                            <div class="skill-name" data-translate="skill7">3D MODELING</div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-progress="75"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="fade-in">
+                        <div class="skill-card">
+                            <div class="skill-name" data-translate="skill8">ANIMATION</div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-progress="80"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="stats">
+    <div class="container">
+        <h2 class="section-title fade-in" data-translate="section-stats">STATISTIQUES</h2>
+        <div class="stats-grid">
+            
+            <div class="stat-item" data-reveal="zoom">
+                <div class="stat-value" data-count="150">0</div>
+                <div class="stat-label" data-translate="stats-1">PROJETS RÉALISÉS</div>
+            </div>
+            <div class="stat-item" data-reveal="zoom">
+                <div class="stat-value" data-count="148">0</div>
+                <div class="stat-label" data-translate="stats-2">CLIENTS SATISFAITS</div>
+            </div>
+            <div class="stat-item" data-reveal="zoom">
+                <div class="stat-value" data-count="12">0</div>
+                <div class="stat-label" data-translate="stats-3">ANNÉES D'EXPÉRIENCE</div>
+            </div>
+            <div class="stat-item" data-reveal="zoom">
+                <div class="stat-value" data-count="99">0</div>
+                <div class="stat-label" data-translate="stats-4">TAUX DE SATISFACTION</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+           <div class="container contact-container">
+              <h2 class="section-title fade-in" data-translate="section-contact">CONTACT</h2>
+
+           <div class="contact-wrapper">
+              <!-- Formulaire -->
+              <form id="contactForm" class="contact-form fade-in" action="https://formspree.io/f/xpwpbvjz" method="POST">
+
+                 <div class="form-group">
+                    <label for="name" data-translate="form-name">NOM </label>
+                    <input type="text" id="name" name="name" placeholder="Entrez votre nom complet..." data-translate-placeholder="placeholder-name" aria-required="true" autocomplete="name"  required>
+                 </div>
+
+                 <div class="form-group">
+                    <label for="email" data-translate="form-email">ADRESSE MAIL</label>
+                    <input type="email" id="email" name="email" placeholder="Entrez votre adresse email..." data-translate-placeholder="placeholder-email" aria-required="true" autocomplete="off" required>
+                </div>
+
+                <div class="form-group">
+                   <label for="message" data-translate="form-message">MESSAGE</label>
+                   <textarea id="message" name="message" placeholder="Entrez votre message..." data-translate-placeholder="placeholder-message" aria-required="true" required></textarea>
+                </div>
+
+                <button id="submitBtn" type="submit" class="cyber-btn" data-translate="form-submit">
+                   <i class="bi bi-send"></i> ENVOYER MESSAGE
+                </button>
+
+                 <div id="formMessage" class="form-message" role="alert" aria-live="polite"></div>
+            </form>
+
+      <!-- Carte Google Maps -->
+      <div class="map-container fade-in">
+        <iframe
+          title="Localisation de Jean-Claude Lugo à Draguignan"
+          src="https://www.google.com/maps?q=90+Avenue+du+15e+corps+d'armée,+83300+Draguignan,+France&output=embed"
+          allowfullscreen
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+        <!-- Footer -->
+        <footer class="footer" data-translate="footer">
+            <div class="footer-content">
+                <div class="footer-links">
+                    <a href="https://linkedin.com" class="footer-link" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                    <a href="https://github.com" class="footer-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    <a href="https://twitter.com" class="footer-link" target="_blank" rel="noopener noreferrer">Twitter</a>
+                    <a href="mailto:ljc832016@gmail.com" class="footer-link">Email</a>
+                </div>
+                <p class="footer-copyright" data-translate="footer">
+                    © <span id="currentYear"></span> Jean-Claude Lugo. Tous droits réservés.
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="js/script.js"></script>
+
+    
+</body>
+</html>
